@@ -1,0 +1,27 @@
+@charset "utf-8";
+
+#recomArea .right .recomItemList {
+    scrollbar-width: thin; /* Firefox */
+    -ms-overflow-style: auto; /* IE, Edge */
+}
+#recomArea .right .recomItemList::-webkit-scrollbar {
+    display: block;
+    height: 6px;
+}
+
+
+
+/* #snsArea */
+.snsFeed_list {
+    gap: 5px;
+    padding: 0 20px;
+}
+#snsArea ul li figure {
+    margin-bottom: 7px;
+}
+.snsFeed_list li {
+    width: calc((100%/3) - 10px);
+}
+.snsFeed_list li:last-child {
+    display: block;
+}

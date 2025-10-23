@@ -1,0 +1,960 @@
+@charset "utf-8";
+@import url('all.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+
+* {box-sizing: border-box; word-break: keep-all;}
+body {
+    font-family: "SUIT",sans-serif;
+    vertical-align: baseline;
+    height: 4000px;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.7);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+    background: transparent;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+/* 공통요소 */
+:root {
+    --swiper-theme-color: #040404;
+}
+section + section {
+    padding: 100px 0 50px
+}
+section .innerBox {
+    max-width: 1560px;
+    margin: 0 auto;
+}
+section h2 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 50px;
+    color: #000;
+    text-align: center;
+}
+section ul {
+    display: flex;
+    justify-content: space-between;
+}
+section ul li > div > * {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+
+#bestItemArea ul li figure {
+    height: 360px;
+}
+#bestItemArea ul li figure img,
+#recomArea ul li figure img {
+    position: absolute;
+    top: 0; left: 0;
+    display: block;
+    transition: all 0.4s;
+}
+#bestItemArea ul li figure img+img,
+#recomArea ul li figure img+img {
+    opacity: 0;
+}
+#bestItemArea ul li figure:hover img+img,
+#recomArea ul li figure:hover img+img {
+    opacity: 1;
+}
+
+
+
+section ul li figure {
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 30px;
+    background: #F7F7FA
+}
+section ul li figure::before {
+    position: absolute;
+    top: 50%; left: 50%;
+    border-radius: 50%;
+    transform: translate(-50%,-50%); 
+    width: 30%; height: 30%;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    content: '';
+    transition: all 0.3s;
+    z-index: 2;
+}
+section ul li figure::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px; height: 60px;
+    background: url(../img/ico_cart_white.png) no-repeat center / cover;
+    z-index: 2;
+    opacity: 0;
+    transition: all 0.2s;
+}
+section ul li figure:hover::before,
+section ul li figure:hover::after {
+    opacity: 0.8;
+}
+section ul li figure a {
+    display: block;
+    width: 100%; height: 100%;
+}
+section ul li figure img {
+    max-width: 100%;
+}
+section .title {
+    font-size: 22px;
+    font-weight: 500;
+    color: #000;
+    margin-bottom: 25px;
+}
+section .bedge {margin-bottom: 15px;}
+section .bedge span {
+    padding: 5px 12px;
+    background: rgba(0,0,0,0.05);
+    font-size: 15px;
+    border-radius: 20px;
+    margin: 0 1px;
+}
+section .ratings {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+section .ratings > * {
+    font-size: 14px;
+}
+section .priceWrap strong {
+    font-weight: 600;
+    font-size: 17px;
+    color: #000;
+    margin: 0 10px;
+}
+.btn {
+    overflow: hidden;
+    position: relative;
+    display: inline-block;
+    width: 200px;
+    height: 56px;
+    line-height: 56px;
+    background: transparent;
+    border: 1px solid #040404;
+    border-radius: 56px;
+    text-align: center;
+}
+
+.btnMore {
+    overflow: hidden;
+    position: relative;
+    width: 200px;
+    height: 56px;
+    line-height: 56px;
+    background: transparent;
+    border: 1px solid #040404;
+    border-radius: 56px;
+    text-align: center;
+    display: inline-block;
+    padding-right: 20px;
+}
+.btnMore::before {
+    content: '\f054';
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    margin-right: 16px;
+    position: absolute;
+    top: 0; right: 10px;
+    z-index: 2;
+}
+.btnMore::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 0;
+    background: #040404;
+    transition: height 0.4s;
+}
+.btnMore:hover::after {
+    height: 100%;
+}
+.btnMore span {
+    position: relative;
+    z-index: 2;
+}
+.btnMore:hover span {
+    color: #fff;
+}
+.btnMore:hover::before {
+    color: #fff;
+}
+
+/* skip_event */
+.skip_event {
+    position: relative;
+    height: 45px;
+    line-height: 45px;
+    text-align: center;
+    color: #eee;
+    font-size: 15px;
+    background: #414141;
+}
+.btn_close {
+    position: absolute;
+    top: 5px; right: 30%;
+    background: none;
+    color: rgba(255, 255, 255, 0.655);
+    font-size: 30px;
+    border: none;
+    cursor: pointer;
+}
+h2 {
+    color: #000;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.03em;
+}
+
+/* header */
+header {
+    padding: 0 60px;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: #fff;
+    border-bottom: 1px solid #d7d7d7;
+}
+header .logo > a {
+    display: block;
+    width: 160px; height: 80px;
+    background: url(../img/logo_black.png) no-repeat center/auto 40px;
+}
+header .gnbArea {
+    width: 60%;
+}
+header .gnbArea .gnb {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+header .gnbArea .gnb > li {
+    position: relative;
+    flex: 1;
+}
+header .gnbArea .gnb > li > a {
+    height: 70px;
+    line-height: 70px;
+    font-size: 18px;
+    color: #000;
+    font-weight: 500;
+    text-align: center;
+    display: block;
+}
+header .gnbArea .gnb > li.point > a {
+    color: #ff6504;
+}
+header .gnbArea .gnb > li:nth-child(2).point a::before {
+    position: absolute;
+    top: 20px; right: 2%;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    content: '';
+    background: #ff6504;
+}
+header .gnbArea .gnb > li .title {
+    color: #000;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+header .gnbArea .gnb > li .subMenu {
+    background: #fff;
+    padding: 20px;
+    position: absolute;
+    left: 0; top: 69px;
+    border: 1px solid #d7d7d7;
+    display: none; /*처음에는 보이지 않고 li 호버되면 나타남*/
+    z-index: 2;
+}
+header .gnbArea .gnb > li .subMenu li > a {
+    font-size: 17px;
+    line-height: 1.8;
+    font-weight: 500;
+    padding: 6px 10px;
+    display: block;
+    width: max-content; 
+}
+header .gnbArea .gnb > li .subMenuAll {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    display: none;
+}
+header .gnbArea .gnb > li:hover .subMenu {
+    display: flex;
+    position: absolute;
+    left: 0px;
+    justify-content: space-between;
+    gap: 40px;
+}
+header .gnbArea .gnb > li:hover .subMenuAll {
+    display: flex;
+}
+header .gnbArea .gnb > li:first-child .subMenu > ul {
+    width: max-content; 
+    /* max-content : 줄바꿈없이 내용을 다 한줄에 보여줌
+       fit-content : 내용을 보여주되 100px 이내로
+       min-content : 줄바꿈이 가능한 가장 좁은 너비
+    */
+    /* auto : 콘텐츠 크기를 자동으로.. 포지션으로 잡을 때 오토가 안먹힐 때 있음 주의
+    fit-content & max-content & min-content */
+} 
+
+
+header .util_nav {
+    display: flex;
+    justify-content: flex-end; /* 부모 요소의 오른쪽 끝을 기준으로 정렬 */
+    gap: 20px;
+    align-items: center;
+    height: inherit;
+}
+header .util_nav > a > img {
+    display: block;
+    width: 44px;
+
+}
+/* mainVisual - swiper */
+.swiper-wrapper {
+    height: 750px;
+}
+.swiper .swiper-slide {
+    position: relative;
+    height: 100%;
+    background: no-repeat center/cover;
+    display: flex;
+    align-items: center;
+}
+.swiper .swiper-slide.bg01 {
+    background-image: url(../img/bnr2.jpg);
+}
+.swiper .swiper-slide.bg02 {
+    background-image: url(../img/bnr3.jpg);
+}
+.swiper .swiper-slide.bg03 {
+    background-image: url(../img/bnr4.jpg);
+}
+
+.swiper .swiper-slide .slideText {
+    position: absolute;
+    top: 50%; left: 60%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+}
+.slideText em {
+    font-size: 1.5vw;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #040404;
+    display: block;
+    margin-bottom: 18px;
+}
+.slideText strong {
+    font-size: min(2.58vw,44px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #040404;
+    margin-bottom: 1.54vw;
+    display: block;
+}
+.slideText p {
+    font-size: min(1.15vw, 17px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.54vw;
+}
+.setList {
+    gap: 20px;
+}
+/* 6월 공식몰 단독 세트 */
+#setItem .setList {
+    gap: 30px;
+}
+#setItem .setList .itemBox {
+    flex: 1;
+    border: 1px solid #cdcdcd;
+    text-align: center;
+}
+.itemLink {
+    display: block;
+    width: 300px; height: 300px;
+    background: #414141;
+}
+.itemImg {
+    width: 300px; height: 300px;
+    background: no-repeat center/cover;
+    display: block;
+}
+.itemImg1 {
+    background-image: url(../img/set1.png);
+}
+.itemImg2 {
+    background-image: url(../img/set2.png);
+}
+.itemImg3 {
+    background-image: url(../img/set3.png);
+}
+.itemImg4 {
+    background-image: url(../img/set4.png);
+}
+.itemImg5 {
+    background-image: url(../img/set5.png);
+}
+/* spcial Area */
+
+
+#bestItemArea ul {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    -ms-overflow-style: none;
+    justify-content: space-between;
+    gap: 30px;
+    white-space: nowrap;
+}
+#bestItemArea ul::-webkit-scrollbar {
+    display: none;
+}
+#recomArea ul li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+}
+#recomArea ul li figure {
+    aspect-ratio: 1 / 1;
+    position: relative;
+    overflow: hidden;
+}
+#bestItemArea ul li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    /* margin-right: 30px;  */
+}
+#bestItemArea ul li:last-child {
+    margin-right: -30px;
+}
+#bestItemArea ul li figure {
+    aspect-ratio: 1 / 1;
+    position: relative;
+    overflow: hidden;
+    /* height: 360px; */
+}
+#bestItemArea ul li figure img,
+#recomArea ul li figure img {
+    /* aspect-ratio: 1 / 1; */
+    position: absolute;
+    top: 0; left: 0;
+    display: block;
+    transition: all 0.4s;
+}
+#recomArea ul li figure img,
+#bestItemArea ul li figure img {
+    object-fit: cover;
+}
+#bestItemArea ul li figure img+img,
+#recomArea ul li figure img+img {
+    opacity: 0;
+}
+#bestItemArea ul li figure:hover img+img,
+#recomArea ul li figure:hover img+img {
+    opacity: 1;
+}
+
+/* 추천 아이템 섹션 */
+#recomArea {
+    margin-top: 100px;
+}
+#recomArea h2 {
+    color: #000;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-align: left;
+}
+.recomWrap {
+    display: flex;
+    gap: 95px;
+}
+.recomWrap .left {
+    width: 20%;
+    min-width: 235px;
+}
+.tabMenu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0px;
+}
+.tabMenu li {
+    width: 100%;
+}
+.tabMenu li a {
+    display: block;
+    width: 100%;
+}
+#recomArea .tabMenu li.on a,
+#recomArea .tabMenu li:hover a {
+    color: #000;
+}
+#recomArea .btnView {
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    padding: 12px 12px 12px 16px;
+    color: #000;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    z-index: 1;
+    transition: color 0.4s ease, padding 0.4s ease;
+    margin-top: 60px;
+    border-width: 0 0 2px 0;
+}
+#recomArea .btnView::before {
+    content: '';
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #000;
+    transition: height 0.4s ease;
+    z-index: -1;
+}
+#recomArea .btnView:hover::before {
+    height: 100%;
+}
+#recomArea .btnView:hover span {
+    color: #fff;
+    transition: color 0.4s ease;
+}
+#recomArea i {
+    margin-left: 10px;
+}
+
+.recomWrap .right {
+    width: 80%;
+    color: #111;
+}
+#recomArea .left ul {
+    gap: 30px;
+}
+#recomArea .right ul li {
+    margin-right: 30px;
+}
+#recomArea ul li figure {
+    height: 360px;
+    width: 360px;
+}
+#recomArea .recomItemList li {
+    /* width: calc(100%/3 - 30px); */
+    scroll-snap-align: start;
+}
+#recomArea .recomItemList {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none; /* firefox*/
+    -ms-overflow-style: none; /* IE, Edge*/
+}
+#recomArea .recomItemList::-webkit-scrollbar {
+    display: none; /*crome, safari*/
+}
+#recomArea .tabMenu li a {
+    color: rgba(0, 0, 0, 0.20);
+    font-size: 24px;
+    font-weight: 600;
+    text-align: left;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    transition: color 0.4s ease;
+}
+#recomArea .right .recomItemList {
+    display: none;
+}
+#recomArea .right .recomItemList.on {
+    display: flex;
+}
+
+
+/* 리뷰 영역 */
+#review {
+    text-align: center;
+}
+#review ul {
+    gap: 15px;
+}
+.ReviewList li {
+    position: relative;
+    width: calc(100%/4 - 15px);
+}
+.ReviewList li a {
+    overflow: hidden;
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.ReviewList li figure a {
+    position: relative;
+    max-width: 100%;
+    padding: 0;
+    aspect-ratio: 1 / 1.3;
+}
+.ReviewList li figure a::before {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    content: '';
+    display: block;
+    z-index: 2;
+}
+.ReviewList li figure a img {
+    position: relative;
+    max-width: 100%;
+    transition: all 0.4s;
+}
+.ReviewList li figure a:hover img {
+    transform: scale(1.1);
+}
+.reivewTxt {
+    position: absolute;
+    top: 30px; left: 30px;
+    z-index: 5;
+}
+.reivewTxt .title {
+    text-align: left;
+    color: #FFF;
+    font-size: min(22px, 1.41vw);
+    font-weight: 600;
+    margin-bottom: min(24px, 1.54vw);
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    padding: 0 min(30px, 1.92vw);
+    margin-left: -25px;
+}
+.reivewTxt .reviewContent {
+    text-align: left;
+    color: #FFF;
+    font-size: min(22px, 1.41vw);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    width: 80%;
+}
+.reivewTxt .reviewer {
+    display: block;
+    margin-top: min(8px, 0.51vw);
+    color: rgba(255, 255, 255, 0.70);
+    font-size: min(18px, 1.15vw);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+}
+#review .btnView {
+    position: absolute;
+    left: 50%; bottom: 10%;
+    transform: translateX(-50%);
+    border-color: #fff;
+    z-index: 5;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+#review .ReviewList li:hover .btnView {
+    opacity: 1;
+}
+
+#review ul li figure::after,
+#review ul li figure::before {
+    display: none;
+}
+
+#review .btnView:hover {
+    background: #fff;
+    color: #040404;
+}
+#review .btn_more {
+    position: relative;
+    color: #040404;
+    opacity: 1;
+}
+#review .btn_more {
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    padding: 12px 12px 12px 16px;
+    color: #000;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    z-index: 1;
+    transition: color 0.4s ease, padding 0.4s ease;
+    margin-top: 40px;
+    border-width: 0 0 2px 0;
+}
+#review .btn_more::before {
+    content: '';
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #000;
+    transition: height 0.4s ease;
+    z-index: -1;
+}
+#review .btn_more:hover::before {
+    height: 100%;
+}
+#review .btn_more:hover span {
+    color: #fff;
+    transition: color 0.4s ease;
+}
+#review i {
+    margin-left: 10px;
+}
+
+
+/* #snsArea */
+#snsArea {
+    padding-top: 120px;
+    padding-bottom: 160px;
+    background: #F6F4ED;
+}
+#snsArea .innerBox > p {
+    text-align: center;
+    margin-bottom: 50px;
+}
+#snsArea .innerBox > p a {
+    display: block;
+    font-size: 28px;
+    font-family:  "Cormorant Garamond", serif;
+    font-weight: 300;
+    line-height: 1.15;
+}
+.snsFeed_list {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.snsFeed_list li {
+    width: calc((100%/5) - (12px * 4 / 5));
+}
+.snsFeed_list li:last-child {
+    display: none;
+}
+#snsArea ul li figure::before,
+#snsArea ul li figure::after {display: none;}
+.snsFeed_list li img {
+    scale: 1.1;
+}
+.snsFeed_list li:hover img {
+    scale: 1.2;
+    transition: scale 0.4s ease;
+}
+
+/*footer*/
+footer {
+    position: relative;
+    padding: 90px 0;
+    background: #F1EEE5;
+    color: #000;
+    z-index: 10;
+}
+footer .ft_inner {
+    width: 100%;
+    padding: 0 40px;
+    margin: 0 auto;
+}
+.ft_layout {
+    max-width: 1560px;
+    margin: 0 auto;
+}
+footer .info_title {
+    position: relative;
+    padding-bottom: 6px;
+    font-size: 16px;
+    line-height: 1.18;
+    font-weight: 300;
+    color: rgba(0, 0, 0, 0.5);
+}
+footer .info_title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 0.5px;
+    background: rgba(89,89,89,0.2);
+    opacity: 1;
+}
+footer .info_cont {
+    margin-top: 19px;
+}
+
+footer .ft_util {
+    display: flex;
+    align-items: center;
+    margin-bottom: 70px;
+}
+footer .ft_util .sns_area {
+    margin-left: auto;
+    display: flex;
+    gap: 20px;
+}
+footer .ft_util .sns_area a {
+    opacity: 0.4;
+    font-size: 0;
+    transition: opacity .3s;
+}
+footer .ft_util .sns_area a:hover,
+footer .ft_util .sns_area a:focus {
+    opacity: 1;
+}
+footer .ft_util .sns_area img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+img {
+    max-width: 100%;
+}
+
+footer .ft_info {
+    display: flex;
+    margin-bottom: 52px;
+    gap: 56px;
+}
+footer .ft_info .info_area {
+    flex: 1;
+}
+footer #footer .ft_info .info_wrap {
+    width: 100%;
+}
+footer .cs_area {
+    color: #767676;
+    font-weight: 400;
+}
+
+footer .info_cont .cs_tel {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-size: 26px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #000;
+}
+.w600 {font-weight: 500;}
+.w200 {font-weight: 200;}
+.friday-time {
+    display: inline-block;
+    padding-left: 62px;
+}
+footer .info_cont p {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 400;
+}
+footer .info_cont1 p {
+    color: #000;
+}
+.mo_mode {
+    display: none;
+}
+footer address .addr p.mo_mode {
+    display: none;
+}
+.guide_area li {
+    display: block;
+    font-size: 16px;
+    line-height: 1.87;
+}
+footer address {
+    margin-bottom: 18px;
+}
+footer address .addr {
+    display: flex;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.6;
+}
+footer address .addr p {
+    position: relative;
+    padding-right: 24px;
+    display: inline-block;
+}
+footer address .addr p::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 10px;
+    width: 1px;
+    height: 11px;
+    background: #a0a0a0;
+}
+footer address .address_tab {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    font-family: "SUIT",sans-serif;
+    padding: 0;
+}
+footer address .address_tab.show svg {
+    transform: rotate(0);
+}
+footer address .address_dropdown {
+    margin-top: 18px;
+}
+
+
+footer address .addr3 a {
+    position: relative;
+    padding-right: 24px;
+    font-weight: 400;
+}footer address .addr3 a::after {
+    content: '';
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    right: 10px;
+    width: 1px; height: 11px; background: #a0a0a0;
+}
+footer .copyright {
+    letter-spacing: -0.03em;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 15px;
+}
